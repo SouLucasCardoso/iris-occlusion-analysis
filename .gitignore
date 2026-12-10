@@ -1,77 +1,99 @@
-# Dados e arquivos baixados
-**/data/
-*.zip
-# Pacotes locais de recuperacao em texto; contêm escores derivados, como os NPZ.
-**/backups/**/*.b64
-# Copias recuperaveis locais de imagens biometricas.
-*.png.b64
-
-# Ambientes e caches
-/.runtime/
+# Research data, derived individual-level representations, model weights.
+/data/*
+!/data/README.md
 **/.runtime/
-**/tmp/
 **/.venv/
-**/.vscode/
 **/__pycache__/
-*.pyc
-
-# Pesos e arquivos com caminhos locais
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.vscode/
+.idea/
 *.pt
 *.pt.part
 *.pth
 *.onnx
 *.safetensors
 *.npy
-*.sqlite3
-*.sqlite3-*
+*.npz
+*.sqlite3*
 *.db
-**/dados_app_celular/
-**/outputs/**/*.log
-**/outputs/**/*.part
-**/outputs/**/*EXECUCAO_ATIVA*.json
-**/outputs/**/AGENDAMENTO.json
-**/outputs/**/TAREFAS_ATIVAS.json
-**/outputs/**/servidor.json
-**/outputs/**/*.xml
-**/outputs/tecnologias_atuais_*/sam_pyproject.toml
-# Validacoes por imagem ficam locais; resultados agregados e historicos sao publicados.
-**/outputs/**/validacao_epoca_*.json
-# Copias integrais de artigos/normas consultados: referencias e sinteses publicaveis.
-**/artigo/revisao_bibliografica_*/fontes_publicas/
-**/artigo/*.docx
-**/artigo/figuras/recortes_clinicos.png
-**/outputs/revisao_clinica_*/
-# Consultas bibliograficas brutas ficam locais; matriz, BibTeX e sinteses sao publicadas.
-**/artigo/revisao_bibliografica_*/crossref_verificado.json
-**/artigo/revisao_bibliografica_*/metadados_doi.json
-# Novas fotografias biometricas, mascaras e montagens permanecem locais.
-# As imagens ja rastreadas no historico nao sao removidas por esta regra.
-**/outputs/**/*.png
-**/outputs/**/*.jpg
-**/outputs/**/*.jpeg
-**/outputs/**/*.webp
-**/outputs/**/melhor_forma.json
-# Arrays derivados e caches numericos; os relatorios CSV/JSON permanecem revisaveis.
-**/outputs/**/*.npz
+*.zip
+*.b64
+*.log
+*.part
+*.tmp
+**/backups/
+# Local manifests and runtime process state are not publication artifacts.
 **/manifesto.json
+**/AGENDAMENTO.json
+**/TAREFAS_ATIVAS.json
+**/*EXECUCAO_ATIVA*.json
+/results/**/cache*/
+/results/**/validacao_epoca_*.json
+/results/**/servidor.json
+# New biometric photographs and masks stay local. Existing credited panels are retained.
+/results/**/*.jpg
+/results/**/*.jpeg
+/results/**/*.webp
+/results/**/*.png
+!/results/grade_densa_analise_2026-11-08/curva_area_identificacao.png
+/docs/references/**/fontes_publicas/
+/docs/references/**/crossref_verificado.json
+/docs/references/**/metadados_doi.json
 
-# Treinamentos descartáveis
-**/outputs/**/teste_local_5ep/
-**/outputs/**/sam2_quick_smoke/
-**/outputs/**/openiris_quick_smoke/
-
-# Experimentos temporários do UBIPr
-**/outputs/**/ubipr_multiclasse/
-**/outputs/**/ubipr_multiclasse_30ep/
-**/outputs/**/*smoke*/
-
-# Exemplos que reproduzem imagens biométricas
-**/outputs/**/exemplos_*.png
-**/outputs/**/qa_*.png
-**/outputs/**/recortes_*/
-**/outputs/amostras_visuais_ubipr.png
-**/outputs/**/amostras_recortes_diagnostico.png
-**/outputs/**/comparacao_mascaras.png
-**/outputs/**/recortes_sob_oclusao.png
-# Pranchas clinicas locais: reproduzem fotografias biometricas.
-**/outputs/casos_oculares_*/*.png
+# Existing published figures and numerical evidence retain their versioned paths.
+!/results/cnn/baseline/curvas_treinamento.png
+!/results/cnn/baseline_30ep/curvas_treinamento.png
+!/results/cnn/minha_reproducao_30ep/curvas_treinamento.png
+!/results/cnn/pareamento_corrigido_50ep/curvas_treinamento.png
+!/results/consolidacao_biometria_2026-10-20/comparacao_encoder_treinado.png
+!/results/consolidacao_biometria_2026-10-20/curvas_area_preservada.png
+!/results/consolidacao_biometria_2026-10-20/diagnostico_cadastros_pouca_area.png
+!/results/consolidacao_biometria_2026-10-20/perdas_pareadas_ic95.png
+!/results/consolidacao_biometria_2026-10-20/retencao_condicional_encoder.png
+!/results/modelos_modernos/dinov3_vitl16_ubipr/comparacao_reconhecimento.png
+!/results/modelos_modernos/sam3_1_ubipr/amostras_visuais.png
+!/results/robustez_reconhecimento_2026-10-01/curvas_rank1.png
+!/results/robustez_reconhecimento_2026-10-01/curvas_tar.png
+!/results/robustez_reconhecimento_2026-10-01/perda_rank1_ic95.png
+!/results/robustez_reconhecimento_2026-10-01/qualidade_natural.png
+!/results/robustez_reconhecimento_2026-10-01/scores_inteira_contraste_iris_25.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_inteira_contraste_iris_50.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_inteira_contraste_iris_75.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_inteira_desfoque_iris_1.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_inteira_desfoque_iris_3.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_inteira_desfoque_iris_5.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_inteira_oclusao_inferior_20.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_inteira_oclusao_inferior_40.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_inteira_oclusao_inferior_60.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_inteira_oclusao_superior_20.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_inteira_oclusao_superior_40.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_inteira_oclusao_superior_60.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_inteira_original.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_referencia_contraste_iris_25.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_referencia_contraste_iris_50.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_referencia_contraste_iris_75.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_referencia_desfoque_iris_1.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_referencia_desfoque_iris_3.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_referencia_desfoque_iris_5.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_referencia_oclusao_inferior_20.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_referencia_oclusao_inferior_40.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_referencia_oclusao_inferior_60.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_referencia_oclusao_superior_20.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_referencia_oclusao_superior_40.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_referencia_oclusao_superior_60.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_referencia_original.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_unet_contraste_iris_25.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_unet_contraste_iris_50.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_unet_contraste_iris_75.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_unet_desfoque_iris_1.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_unet_desfoque_iris_3.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_unet_desfoque_iris_5.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_unet_oclusao_inferior_20.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_unet_oclusao_inferior_40.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_unet_oclusao_inferior_60.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_unet_oclusao_superior_20.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_unet_oclusao_superior_40.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_unet_oclusao_superior_60.npz
+!/results/robustez_reconhecimento_2026-10-01/scores_iris_unet_original.npz

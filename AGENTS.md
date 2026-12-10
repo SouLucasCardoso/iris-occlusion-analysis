@@ -1,7 +1,10 @@
-# Preferências do projeto
+# Research repository guidance
 
-- O usuário determinou em 03/11/2026: usar SAM 3 e, nas tecnologias adotadas, sempre a versão mais atual possível.
-- Nos novos ensaios SAM, usar a versão oficial mais recente da família SAM 3, verificando repositório, checkpoint e revisão antes de registrar a rodada. SAM 2 e Iris-SAM ficam como referências e controles históricos.
-- Preferir versões estáveis recentes e compatíveis entre si, com Windows e com a GPU disponível. Conferir fontes oficiais; registrar versões, revisões, hashes e qualquer restrição concreta que impeça uma atualização. Não presumir que o maior número publicado tenha build CUDA compatível.
-- Preparar atualizações em ambiente separado e verificar dependências, CUDA e inferência antes de adotá-las. Não atualizar o ambiente ou as fontes de uma rodada ativa no meio da execução; concluir essa comparação com sua proveniência original e usar o ambiente atualizado nas novas rodadas.
-- O objetivo científico permanece estimar a menor fração observada de íris visível que sustenta identificação sob controle de falsas correspondências. Melhora de Dice, recortes visuais ou oclusão sintética não demonstram, isoladamente, esse mínimo ou efeito clínico de anomalias.
+- Scope: quantify the influence of the amount and position of controlled iris occlusion on ocular identification and false correspondences. Do not infer a universal anatomical minimum or a causal disease effect from this protocol.
+- Run scientific modules through `python scripts/run.py MODULE`; data and result paths resolve from the repository root. Source modules are in `src/`, tests in `tests/`.
+- Preserve original experimental records, counts, thresholds, model identifiers and source hashes in `results/`. Dated source snapshots are evidence, not the current execution entry points.
+- Never overwrite a completed run. Register a new output directory, environment and provenance for a new experiment. Do not recalibrate on test results.
+- For new SAM experiments, prefer the latest compatible official SAM 3 release; verify source/checkpoint revisions and hardware compatibility. Use a separate environment and preserve the environment of every active or completed comparison.
+- Keep raw images, participant identifiers, scores per image, weights, caches, credentials and local machine state out of version control. Dataset and model licenses remain distinct from code licensing.
+- Preserve numerical results when editing historical research logs. Remove meeting scripts, administrative schedules and unrelated demonstration material from the publication tree.
+- Validate Python syntax, local documentation links, aggregate result consistency and relevant synthetic unit tests after code or path changes. Do not claim a new inference or independent replication from such checks.

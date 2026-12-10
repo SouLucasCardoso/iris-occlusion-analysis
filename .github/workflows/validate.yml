@@ -1,0 +1,15 @@
+name: Validate research repository
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  aggregate-records:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python scripts/check_repository.py
+      - run: python -m unittest discover -s tests -p test_repository.py -v
+      - run: python scripts/summarize_results.py --json

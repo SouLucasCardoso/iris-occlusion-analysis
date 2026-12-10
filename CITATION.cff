@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Se utilizar este código ou seus registros experimentais, cite este repositório e as fontes dos dados e modelos utilizados."
+type: software
+title: "Iris Occlusion Analysis: influência da área preservada da íris na identificação ocular sob oclusões controladas"
+authors:
+  - family-names: Rodrigues
+    given-names: Lucas Cardoso
+  - family-names: Silva
+    given-names: Rodrigo Ramos
+repository-code: "https://github.com/SouLucasCardoso/iris-occlusion-analysis"
+url: "https://github.com/SouLucasCardoso/iris-occlusion-analysis"
+keywords:
+  - iris recognition
+  - controlled occlusion
+  - biometrics
+  - segmentation
+  - reproducibility
